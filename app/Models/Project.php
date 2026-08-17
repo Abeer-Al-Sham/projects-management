@@ -10,16 +10,16 @@ class Project extends Model
     use HasFactory;
 
   protected $fillable = [
-            'team_id', 
+        'team_id', 
         'name', 
         'description', 
         'status', 
         'due_date', 
         'created_by_user_id'
   ];
-protected $casts = [
-    'due_date' => 'date',
-];
+    protected $casts = [
+        'due_date' => 'date',
+    ];
     public function team()
     {
         return $this->belongsTo(Team::class);

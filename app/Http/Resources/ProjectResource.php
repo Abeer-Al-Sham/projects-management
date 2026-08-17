@@ -17,13 +17,13 @@ class ProjectResource extends JsonResource
         return [
         'id' => $this->id,
         'team_id' => $this->team_id,
-        'team_name' => $this->team?->name,
+        'team_name' => $this-> whenLoaded('team',fn() => $this->team->name),
         'name' => $this->name,
         'description' => $this->description,
         'status' => $this->status,
         'due_date' => $this->due_date ? $this->due_date->toDateString() : null,
         'created_by' => $this->created_by_user_id,
-        'members' => $this->users->pluck('name'),  // تأكد إنه في علاقة users في موديل Project
+       'members' => $this->whenLoaded('users', fn () => $this->users->pluck('name')),  // تأكد إنه في علاقة users في موديل Project
         'tasks_count' => $this->tasks_count ?? 0,
         'created_at' => $this->created_at?->toDateTimeString(),
         ];
